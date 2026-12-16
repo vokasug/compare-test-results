@@ -93,6 +93,28 @@ struct StoreTests {
     }
 
     @Test
+    func doubleClickHeaderExpandsFolderAndRestoresAll() async throws {
+        try await withTemporaryRoot { root in
+            let first = folder("one", in: root)
+            let second = folder("two", in: root)
+            try create("a.html", in: first)
+            try create("a.html", in: second)
+            let store = ComparisonStore(initialFolders: [first, second], persistence: nil)
+            await store.rescan()
+
+            store.toggleSingleMode(for: second.id)
+            #expect(store.isSingle)
+            #expect(store.selectedFolderID == second.id)
+            #expect(store.selectedFileID == "a.html")
+
+            store.toggleSingleMode(for: second.id)
+            #expect(!store.isSingle)
+            #expect(store.selectedFolderID == second.id)
+            #expect(store.selectedFileID == "a.html")
+        }
+    }
+
+    @Test
     func folderLimitDuplicatesAndOrdering() async throws {
         try await withTemporaryRoot { root in
             let first = folder("one", in: root)

@@ -184,11 +184,15 @@ final class ComparisonStore: ObservableObject {
         }
     }
 
-    func toggleSingleMode() {
+    func toggleSingleMode(for folderID: UUID? = nil) {
         if isSingle {
             mode = .comparison
             focusSelectedPreview()
             return
+        }
+        if let folderID {
+            guard folders.contains(where: { $0.id == folderID }) else { return }
+            selectedFolderID = folderID
         }
         guard selectedFile != nil, selectedFolder != nil else { return }
         mode = .single

@@ -37,6 +37,7 @@ struct PreviewPane: View {
     let reloadToken: Int
     let focusRegistry: PreviewFocusRegistry
     let onSelect: () -> Void
+    let onToggleSingleMode: () -> Void
     let onReload: () -> Void
     let onPreviousVersion: () -> Void
     let onNextVersion: () -> Void
@@ -97,8 +98,23 @@ struct PreviewPane: View {
         .padding(.horizontal, isSingle ? 14 : 10)
         .frame(height: isSingle ? 64 : 57)
         .contentShape(Rectangle())
-        .onTapGesture(perform: onSelect)
-        .help(version?.url.path ?? "\(file.relativePath)\n\(folder.url.path)")
+        .gesture(
+            TapGesture(count: 2)
+                .onEnded { onToggleSingleMode() }
+        )
+        .simultaneousGesture(
+            TapGesture(count: 1)
+                .onEnded { onSelect() }
+        )
+        .help(headerHelp)
+    }
+
+    private var headerHelp: String {
+        let path = version?.url.path ?? "\(file.relativePath)\n\(folder.url.path)"
+        let hint = isSingle
+            ? "Двойной клик — показать все версии"
+            : "Двойной клик — развернуть на всю область"
+        return "\(path)\n\(hint)"
     }
 
     @ViewBuilder

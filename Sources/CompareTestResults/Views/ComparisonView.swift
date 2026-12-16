@@ -95,6 +95,7 @@ struct ComparisonView: View {
             reloadToken: store.reloadTokens[folder.id] ?? 0,
             focusRegistry: store.focusRegistry,
             onSelect: { store.select(folderID: folder.id) },
+            onToggleSingleMode: { store.toggleSingleMode(for: folder.id) },
             onReload: {
                 store.select(folderID: folder.id)
                 store.reloadSelected()
