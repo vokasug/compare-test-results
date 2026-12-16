@@ -50,6 +50,7 @@ struct BrowserView: NSViewRepresentable {
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             onLoading(false)
             onError(nil)
+            SVGPreviewFitter.fitIfNeeded(in: webView)
         }
 
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {

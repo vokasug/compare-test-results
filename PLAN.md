@@ -145,7 +145,7 @@ enum NavigationAction { case previousFolder, nextFolder, previousFile, nextFile,
 - `allowsMagnification = true` для trackpad pinch;
 - обычные независимые WebKit process/data store;
 - `navigationDelegate` сообщает loading/error состояние;
-- без injected JavaScript и без изменения исходного HTML/SVG/PNG.
+- без изменения исходных файлов; после загрузки standalone SVG небольшой JavaScript вписывает его в viewport панели с сохранением пропорций.
 
 ### 5.2 Загрузка
 
