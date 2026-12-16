@@ -22,7 +22,7 @@ struct FolderManagementView: View {
                 ContentUnavailableView(
                     "Папки не выбраны",
                     systemImage: "folder.badge.plus",
-                    description: Text("Добавьте хотя бы одну папку с HTML или SVG.")
+                    description: Text("Добавьте хотя бы одну папку с HTML, SVG или PNG.")
                 )
             } else {
                 List {

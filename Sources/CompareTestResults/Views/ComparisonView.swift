@@ -33,7 +33,7 @@ struct ComparisonView: View {
         ContentUnavailableView {
             Label("Сравнивайте без лишних окон", systemImage: "rectangle.split.2x1")
         } description: {
-            Text("Выберите 2–4 папки. Compare test results сопоставит HTML и SVG по относительным путям и покажет версии рядом.")
+            Text("Выберите 2–4 папки. Compare test results сопоставит HTML, SVG и PNG по относительным путям и покажет версии рядом.")
                 .frame(maxWidth: 460)
         } actions: {
             Button("Выбрать папки…") { store.chooseFolders(replacing: true) }
@@ -51,7 +51,7 @@ struct ComparisonView: View {
             if let message = store.scanErrors.first?.message {
                 Text(message)
             } else {
-                Text("Добавьте .html, .htm или .svg в выбранные папки.")
+                Text("Добавьте .html, .htm, .svg или .png в выбранные папки.")
             }
         } actions: {
             HStack {

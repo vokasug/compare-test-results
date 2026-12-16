@@ -1,7 +1,7 @@
 import Foundation
 
 struct FileSystemScanner: Sendable {
-    static let supportedExtensions: Set<String> = ["html", "htm", "svg"]
+    static let supportedExtensions: Set<String> = ["html", "htm", "svg", "png"]
 
     func scan(folders: [FolderSource]) -> FolderScanResult {
         var collected: [String: (name: String, versions: [UUID: FileVersion])] = [:]

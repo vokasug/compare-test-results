@@ -145,7 +145,7 @@ enum NavigationAction { case previousFolder, nextFolder, previousFile, nextFile,
 - `allowsMagnification = true` для trackpad pinch;
 - обычные независимые WebKit process/data store;
 - `navigationDelegate` сообщает loading/error состояние;
-- без injected JavaScript и без изменения исходного HTML/SVG.
+- без injected JavaScript и без изменения исходного HTML/SVG/PNG.
 
 ### 5.2 Загрузка
 
@@ -259,7 +259,7 @@ Coordinator отслеживает `didStartProvisionalNavigation`, `didFinish`,
 **FileSystemScannerTests**
 
 - объединение файлов двух/четырёх временных папок;
-- `.html`, `.htm`, `.HTML`, `.svg`; игнорирование `.txt`, `.png`, hidden files;
+- `.html`, `.htm`, `.HTML`, `.svg`, `.png`, `.PNG`; игнорирование `.txt`, `.jpg`, hidden files;
 - совпадение по вложенному относительному пути;
 - два одинаковых basename в разных subdirectories не смешиваются;
 - missing version формирует корректный `versions` dictionary;
@@ -289,7 +289,7 @@ Coordinator отслеживает `didStartProvisionalNavigation`, `didFinish`,
 
 - `swift test` и `swift build -c release` завершаются без ошибок.
 - Готовый `.app` запускается на реальных папках из SPEC.
-- Визуально проверяются Canvas HTML и SVG, light/dark, 2–4 колонки, отсутствующий файл, одиночный режим.
+- Визуально проверяются Canvas HTML, SVG и PNG, light/dark, 2–4 колонки, отсутствующий файл, одиночный режим.
 - Через macOS UI/keyboard события проверяются click selection и стрелки, если текущая сессия имеет необходимые системные разрешения.
 - Проверяется, что процесс приложения остаётся активным и не содержит crash-loop.
 - `codesign --verify --deep --strict` подтверждает целостность локального bundle.

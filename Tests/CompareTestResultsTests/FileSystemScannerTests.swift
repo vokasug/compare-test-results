@@ -41,6 +41,25 @@ struct FileSystemScannerTests {
     }
 
     @Test
+    func includesPNGFilesAndMatchesThemByRelativePath() throws {
+        try withTemporaryRoot { root in
+            let first = FolderSource(url: root.appendingPathComponent("one"))
+            let second = FolderSource(url: root.appendingPathComponent("two"))
+            try create("screens/Screen.PNG", in: first, contents: "first")
+            try create("screens/Screen.PNG", in: second, contents: "second")
+            try create("screens/Preview.png", in: second, contents: "second")
+            try create("screens/ignored.jpg", in: first, contents: "ignored")
+
+            let result = FileSystemScanner().scan(folders: [first, second])
+
+            #expect(result.errors.isEmpty)
+            #expect(result.files.map(\.id) == ["screens/Preview.png", "screens/Screen.PNG"])
+            #expect(result.files.first { $0.id == "screens/Screen.PNG" }?.versions.count == 2)
+            #expect(result.files.first { $0.id == "screens/Preview.png" }?.versions.count == 1)
+        }
+    }
+
+    @Test
     func hiddenFilesAreIgnored() throws {
         try withTemporaryRoot { root in
             let folder = FolderSource(url: root.appendingPathComponent("folder"))

@@ -7,9 +7,9 @@ struct FileSidebar: View {
         Group {
             if store.files.isEmpty {
                 ContentUnavailableView(
-                    "Нет HTML/SVG",
+                    "Нет поддерживаемых файлов",
                     systemImage: "doc.text.magnifyingglass",
-                    description: Text("Добавьте папки с поддерживаемыми файлами.")
+                    description: Text("Добавьте папки с HTML, SVG или PNG.")
                 )
             } else if store.visibleFiles.isEmpty {
                 ContentUnavailableView(
@@ -53,7 +53,7 @@ private struct FileRow: View {
 
     var body: some View {
         HStack(spacing: 9) {
-            Image(systemName: file.name.lowercased().hasSuffix(".svg") ? "photo" : "doc.richtext")
+            Image(systemName: isImage ? "photo" : "doc.richtext")
                 .foregroundStyle(Color.accentColor)
                 .frame(width: 18)
             VStack(alignment: .leading, spacing: 2) {
@@ -85,6 +85,11 @@ private struct FileRow: View {
         }
         .padding(.vertical, 3)
         .help(file.relativePath)
+    }
+
+    private var isImage: Bool {
+        let name = file.name.lowercased()
+        return name.hasSuffix(".svg") || name.hasSuffix(".png")
     }
 }
 
