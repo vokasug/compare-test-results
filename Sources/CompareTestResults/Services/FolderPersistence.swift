@@ -19,17 +19,4 @@ struct FolderPersistence {
     func save(folders: [FolderSource]) {
         defaults.set(folders.map(\.url.path), forKey: pathsKey)
     }
-
-    static func demoFolders() -> [FolderSource] {
-        let paths = [
-            "version-a",
-            "version-b"
-        ]
-        return paths.compactMap { path in
-            var isDirectory: ObjCBool = false
-            guard FileManager.default.fileExists(atPath: path, isDirectory: &isDirectory),
-                  isDirectory.boolValue else { return nil }
-            return FolderSource(url: URL(fileURLWithPath: path, isDirectory: true))
-        }
-    }
 }

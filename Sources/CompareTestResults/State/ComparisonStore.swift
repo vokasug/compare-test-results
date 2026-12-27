@@ -43,7 +43,9 @@ final class ComparisonStore: ObservableObject {
         } else if let restored = persistence?.loadURLs() {
             candidates = restored.map { FolderSource(url: $0) }
         } else {
-            candidates = FolderPersistence.demoFolders()
+            // A fresh installation starts empty: folders must be chosen explicitly
+            // and are never inferred from the build machine or bundled as samples.
+            candidates = []
         }
         folders = Self.uniqueFolders(candidates)
         selectedFolderID = folders.first?.id

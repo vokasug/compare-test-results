@@ -6,6 +6,20 @@ import Testing
 @MainActor
 struct StoreTests {
     @Test
+    func firstLaunchDoesNotPreloadFolders() {
+        let suiteName = "CompareTestResultsStoreTests-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defaults.removePersistentDomain(forName: suiteName)
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let store = ComparisonStore(persistence: FolderPersistence(defaults: defaults))
+
+        #expect(store.folders.isEmpty)
+        #expect(store.selectedFolderID == nil)
+        #expect(store.files.isEmpty)
+    }
+
+    @Test
     func initialSelectionAndNavigationIncludeMissingVersions() async throws {
         try await withTemporaryRoot { root in
             let first = folder("one", in: root)
